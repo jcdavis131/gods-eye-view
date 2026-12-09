@@ -2,9 +2,19 @@
   "_comment": "Upstreams known to be down, so the weekly sweep reports them without failing. Remove an entry when the sweep says it is back. match is a substring of the probed URL.",
   "outages": [
     {
-      "match": "geopub.epa.gov/arcgis/rest/services/EMEF/",
-      "since": "2026-10-18",
-      "note": "EPA's geopub.epa.gov answers 503 at its root; EPA's item still points there and lists no successor. /api/permits?op=contaminants reports sems/tri/rcra/acres as state error with count null."
+      "match": "gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/",
+      "note": "NYS tax parcels on gisservices.its.ny.gov answer HTTP 200 with error 500 (verified 2026-12-09). The nysgeohub.ny.gov copy groundtruth probes answers fine; this host does not.",
+      "since": "2026-11-16"
+    },
+    {
+      "match": "gis12.cookcountyil.gov/traditional/rest/services/CookViewer3Parcels/",
+      "note": "Cook County CookViewer3Parcels answers HTTP 500, then connection failure (verified 2026-12-09).",
+      "since": "2026-12-05"
+    },
+    {
+      "match": "WASO_NHA_Map2026/",
+      "note": "WASO National Heritage Areas Map2026 answers error 499 Token Required (verified 2026-12-09); the service now gates anonymous reads. WAS_NHA_NPMap, which groundtruth probes, still answers.",
+      "since": "2026-12-08"
     }
   ]
 }
